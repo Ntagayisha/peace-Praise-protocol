@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2P-protocol</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="color.css">
+</head>
+<style>
+    
+   /* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* BODY */
+body {
+    background: linear-gradient(135deg, #0f172a, #1e293b);
+    color: #f1f5f9;
+    line-height: 1.6;
+}
+
+/* CONTAINER */
+.main-container {
+    width: 100%;
+}
+
+/* HEADER */
+.header {
+    background: rgba(15, 23, 42, 0.9);
+    backdrop-filter: blur(10px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+}
+
+/* NAV */
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+}
+
+.logo h2 {
+    color: #38bdf8;
+    letter-spacing: 2px;
+}
+
+/* NAV LINKS */
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #f1f5f9;
+    transition: 0.3s;
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: #38bdf8;
+}
+
+/* HOME SECTION */
+.home {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)),
+                url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d') no-repeat center/cover;
+
+    text-align: center;
+    padding: 20px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.home h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.home p {
+    max-width: 700px;
+    margin-bottom: 25px;
+}
+
+/* BUTTON */
+.btn {
+    padding: 12px 25px;
+    background: #38bdf8;
+    color: #0f172a;
+    text-decoration: none;
+    border-radius: 30px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #0ea5e9;
+    transform: scale(1.05);
+}
+
+/* SERVICES */
+.services {
+    padding: 80px 40px;
+    text-align: center;
+}
+
+.services h2 {
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+}
+
+.service-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+/* CARD */
+.card {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 15px;
+    transition: 0.4s;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* CARD IMAGE */
+.img-card {
+    margin-top: 15px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.img-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.img-card img:hover {
+    transform: scale(1.1);
+}
+
+/* CONTACT */
+.contact {
+    padding: 80px 40px;
+    text-align: center;
+    background: #0f172a;
+}
+
+.contact form {
+    max-width: 500px;
+    margin: auto;
+}
+
+.contact input,
+.contact textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+}
+
+.contact button {
+    padding: 12px 20px;
+    border: none;
+    background: #38bdf8;
+    color: #0f172a;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.contact button:hover {
+    background: #0ea5e9;
+}
+
+/* ABOUT */
+.about {
+    padding: 80px 40px;
+    text-align: center;
+}
+
+/* SOCIAL */
+.social-media {
+    text-align: center;
+    padding: 40px;
+}
+
+.social-media ul {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    list-style: none;
+}
+
+.social-media img {
+    width: 30px;
+    transition: 0.3s;
+}
+
+.social-media img:hover {
+    transform: scale(1.2);
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #020617;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    .nav {
+        flex-direction: column;
+    }
+
+    .home h1 {
+        font-size: 2rem;
+    }
+}
+
+</style>
+ 
+ <body>
+    <!--main container start-->
+    <div class="main-container">
+       
+       
+        <div class="header">
+            <nav class="nav">
+                <div class="logo">
+                    <h2>PEACE protocol</h2>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#contact">Contact</a></li>
+           
+        </nav>
+        </div>
+         <section class="home">
+        
+            <h1>Welcome to PEACE protocol</h1>
+            <p> Empathy in Grief. Elegance in Celebration. Excellence in Service.Welcome to Peace Protocol.<br> We provide premium protocol, hosting, and guest management services tailored for life's most significant moments.</p>
+            <a href="#services" class="btn">Learn More</a> 
+            
+         </section>
+    </div>
+    <section class="services" id="services">
+        <h2>Services</h2>
+        <p>At 2P-protocol, we are dedicated to revolutionizing the way decentralized applications are built and deployed. <br>Our protocol offers a secure, scalable, and efficient solution for developers looking to create innovative applications on the blockchain.</p>
+        <div class="service-cards">
+            <div class="card">
+                <h3>Secure Transactions</h3>
+                <p>Our protocol ensures that all transactions are secure and tamper-proof, providing peace of mind for both clients and shareholders.</p>
+            </div>
+            <div class="card">
+                <h3> Wedding Services</h3>
+                <p> we offer comprehensive wedding services to make your special day unforgettable.</p>
+                <div class="img-card">
+                    <img src="https://www.shutterstock.com/image-photo/wedding-first-dance-black-couple-260nw-2366866397.jpg" alt="Black couple sharing a first dance at a wedding reception, groom holding bride close on a decorated dance floor with soft lighting, joyful and intimate atmosphere">
+                </div>
+            <div class="card">
+                <h3>Mourning Services</h3>
+                <p> We offer compassionate mourning services to support you during this difficult time.</p>
+                <div class="img-card">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ7hd9AdBVkbGBRs3Xv8Bx3r9gq5i7wfwPuBA&s" alt="Group of people in a chapel or funeral setting, gathered and consoling each other with subdued expressions, respectful and somber tone">
+                </div>
+            </div>
+            <div class="card">
+                <h3>Birth Party Services</h3>
+                <p> We offer delightful birth party services to celebrate the arrival of your little one.</p>
+                <div class="img-card">
+                    <img src=" https://previews.123rf.com/images/stockbroker/stockbroker1702/stockbroker170202596/71352759-multi-generation-black-family-having-a-4th-july-garden-party.jpg" alt="Multi generation Black family enjoying an outdoor garden party, adults and children smiling around a picnic table with festive decorations, warm celebratory mood">
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <h2>Contact Us</h2>
+        <p>If you have any questions or would like to learn more about our services, please feel free to reach out to us.</p>
+        <form action="#" method="post">
+            <input type="text" name="name" placeholder="Your Name" required>
+            <input type="email" name="email" placeholder="Your Email" required>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+    <section class="about" id="about">
+        <h2>About Us</h2>
+        <p>At 2P-protocol, we are committed to providing exceptional services that cater to the unique needs of our clients. Our team of experienced professionals is dedicated to ensuring that every event is executed flawlessly, with attention to detail and a focus on creating memorable experiences.</p>
+    </section>
+    <div class="social-media">
+        <h2>Follow Us</h2>
+        <ul>
+       
+            <li><a href="tel:+250738183032"><img src="download.jpg " alt="Telephone icon linking to call +250 738 183032"></a></li>
+            <li><a href="#"><img src="https://cdn-icons-png.flaticon.com/512/733/733547.png" alt="Facebook"></a></li>
+            <li><a href="#"><img src="x image.jpg" alt="Twitter"></a></li>
+            <li><a href="#"><img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram"></a></li>
+        </ul>
+    </div>
+    <footer>
+        <p>&copy; 2026 2P-protocol. All rights reserved. ANONYB46</p> 
+       
+    </footer>
+ 
+    <script src="js/script.js"></script>
+    
+</body>
+</html>
